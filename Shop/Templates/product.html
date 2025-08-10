@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Products | Mahar Autos{% endblock %}
+
+{% block content %}
+
+
+
+<div class="product-nav">
+  <a href="{% url 'product' %}" class="{% if not selected_category %}active{% endif %}">All</a>
+  {% for cat in categories %}
+    <a href="?category={{ cat.id }}" class="{% if selected_category == cat.id %}active{% endif %}">
+      {{ cat.name }}
+    </a>
+  {% endfor %}
+</div>
+
+<h2>Our Products</h2>
+
+<!-- Products Grid -->
+<div class="product-grid">
+  {% for product in products %}
+  <div class="product-card">
+    <a href="{% url 'product_detail' product.pk %}">
+      <img src="{{ product.image.url }}" alt="{{ product.title }}">
+      <h3>{{product.name}}</h3>
+    </a>
+  </div>
+  {% empty %}
+  <p>No products found in this category.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

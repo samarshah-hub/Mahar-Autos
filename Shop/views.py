@@ -1,0 +1,169 @@
+from django.shortcuts import render, redirect, get_object_or_404
+from django.http import HttpResponse
+from .models import Category, Product, CartItem, Order, OrderItem
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import logout
+from django.views.decorators.http import require_GET
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+
+
+# Create your views here.
+def home(request):
+    return render(request, 'home.html')
+
+def products(request):
+    categories = Category.objects.all()
+    selected_category = request.GET.get('category')
+
+    if selected_category:
+        try:
+            selected_category = int(selected_category)
+            products = Product.objects.filter(category_id=selected_category)
+        except ValueError:
+            selected_category = None
+            products = Product.objects.all()
+    else:
+        selected_category = None
+        products = Product.objects.all()
+
+    return render(request, 'product.html', {
+        'categories': categories,
+        'products': products,
+        'selected_category': selected_category
+    })
+
+def product_detail(request, pk):
+    product = get_object_or_404(Product, pk=pk)
+    return render(request, 'product-detail.html', {'product': product})
+
+def signup_view(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+        else:
+            # Form is invalid — show form with errors
+            return render(request, 'signup.html', {'form': form})
+    else:
+        form = UserCreationForm()
+        return render(request, 'signup.html', {'form': form})
+    
+@require_GET
+def custom_logout(request):
+    logout(request)
+    return redirect('product')    
+
+
+@login_required
+def add_to_cart(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+    if product.stock <= 0:
+        messages.error(request, "Sorry, this product is out of stock.")
+        return redirect('product_detail', product_id=product.id)
+
+    cart_item, created = CartItem.objects.get_or_create(
+        user=request.user,
+        product=product
+    )
+    if not created:
+        if cart_item.quantity < product.stock:
+            cart_item.quantity += 1
+            cart_item.save()
+        else:
+            messages.warning(request, f"Only {product.stock} items available.")
+    else:
+        if product.stock > 0:
+            cart_item.quantity = 1
+            cart_item.save()
+        else:
+            messages.error(request, "Sorry, this product is out of stock.")
+            cart_item.delete()  # Remove the cart item if no stock
+
+    return redirect('view_cart')
+
+@login_required
+def view_cart(request):
+    cart_items = CartItem.objects.filter(user=request.user)
+    total_price = sum(item.get_total_price() for item in cart_items)
+
+    return render(request, 'cart.html', {
+        'cart_items': cart_items,
+        'total_price': total_price
+    })
+
+    
+
+@login_required
+def remove_from_cart(request, item_id):
+    item = get_object_or_404(CartItem, id=item_id, user=request.user)
+    item.delete()
+    return redirect('view_cart')
+
+@login_required
+def update_cart_quantity(request, item_id):
+    item = get_object_or_404(CartItem, id=item_id, user=request.user)
+
+    if request.method == 'POST':
+        new_quantity = int(request.POST.get('quantity', 1))
+
+        if new_quantity <= 0:
+            # Remove from cart if quantity is 0 or less
+            item.delete()
+            messages.info(request, f"{item.product.name} removed from your cart.")
+        elif new_quantity <= item.product.stock:
+            # Update if stock is sufficient
+            item.quantity = new_quantity
+            item.save()
+            messages.success(request, "Cart updated successfully.")
+        else:
+            # Stock insufficient
+            messages.warning(
+                request,
+                f"Only {item.product.stock} units of {item.product.name} available."
+            )
+
+    return redirect('view_cart')
+
+@login_required
+def checkout(request):
+    cart_items = CartItem.objects.filter(user=request.user)
+    if not cart_items.exists():
+        return redirect('product')  # cart is empty
+
+    total_price = sum(item.get_total_price() for item in cart_items)
+
+    # Create order
+    order = Order.objects.create(
+        user=request.user,
+        total_price=total_price
+    )
+
+    # Create order items
+    for item in cart_items:
+        OrderItem.objects.create(
+            order=order,
+            product=item.product,
+            quantity=item.quantity,
+            price=item.product.price
+        )
+
+    item.product.stock -= item.quantity
+    item.product.save()
+
+    # Clear cart
+    cart_items.delete()
+
+    return render(request, 'checkout.html', {'order': order})
+
+
+
+def about(request):
+    return render(request,'about.html')
+
+def contact(request):
+    return render(request, 'contact.html')
+
+
+

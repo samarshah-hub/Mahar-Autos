@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Home | Mahar Autos{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+    <h2>Welcome to Mahar Autos</h2>
+    <p>Your one-stop solution for high-quality automotive spare parts.</p>
+    <a href="{% url 'product' %}" class="btn-primary">Explore Products</a>
+</section>
+
+<section class="home-highlights">
+    <div class="highlight-box">
+        <h3>🛠️ Genuine Parts</h3>
+        <p>We provide 100% original and high-performance automotive components.</p>
+    </div>
+    <div class="highlight-box">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Get your parts delivered quickly and securely across Pakistan.</p>
+    </div>
+    <div class="highlight-box">
+        <h3>💬 Expert Support</h3>
+        <p>Have questions? Our team is here to guide you every step of the way.</p>
+    </div>
+</section>
+{% endblock %}

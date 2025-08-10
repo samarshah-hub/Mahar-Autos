@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{product.name}} | Mahar Autos{%  endblock %}
+
+{% block content %}
+
+<div class="product-detail-container">
+    <div class="product-detail-card">
+        <div class="product-detail-image">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </div>
+        <div class="product-detail-info">
+            <h1>{{ product.name }}</h1>
+
+            {% if product.price %}
+                <p class="price">Price: Rs {{product.price}}</p>
+            {% endif %}
+
+            {% if product.description %}
+                <p class="description">{{ product.description }}</p>
+            {% else %}
+                <p class="description">No description available.</p>
+            {% endif %}
+            {% if product.stock %}
+                <form method="POST" action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Add to Cart</button>
+                </form>
+            {% else %}
+                <p class="out-of-stock">Out of Stock</p>
+            {% endif %} 
+
+            <a href="{% url 'product' %}" class="back-btn">← Back to Products</a> 
+
+            
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

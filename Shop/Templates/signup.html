@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | Mahar Autos{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create an Account</h2>
+
+        <!-- ✅ Instructions Section -->
+        <div class="form-instructions">
+            <h4>Password Requirements:</h4>
+            <ul>
+                <li>At least 8 characters long</li>
+                <li>At least 1 uppercase & 1 lowercase letter</li>
+                <li>At least 1 number</li>
+                <li>At least 1 special character (e.g., @, #, $)</li>
+            </ul>
+            <h4>Username Rules:</h4>
+            <ul>
+                <li>Must be unique</li>
+                <li>No spaces or special characters (use letters, numbers, or underscores)</li>
+            </ul>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <small class="error">{{ form.username.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password1.id_for_label }}">Password</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <small class="error">{{ form.password1.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <small class="error">{{ form.password2.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+        <button type="submit">Sign Up</button>
+        </form>
+        <p>
+            Already have an Account?
+            <a href="{% url 'login' %}">
+                Log In
+            </a>
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
