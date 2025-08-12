@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <h2 class="text-success">✅ Order Placed Successfully!</h2>
+    <p class="lead">Thank you for shopping with us, {{ user.username }}.</p>
+    <p>Your order ID is <strong>#{{ order.id }}</strong></p>
+
+    <div class="mt-4">
+        <a href="{% url 'product' %}" class="btn btn-primary">Continue Shopping</a>
+        
+    </div>
+</div>
+{% endblock %}

@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
-from .models import Category, Product, CartItem, Order, OrderItem
+from .models import Category, Product, CartItem, Order, OrderItem, Payment
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import logout
 from django.views.decorators.http import require_GET
@@ -10,7 +10,17 @@ from django.contrib import messages
 
 # Create your views here.
 def home(request):
-    return render(request, 'home.html')
+    categories = Category.objects.all()
+    featured_products = Product.objects.order_by('-id')[:3]
+    promotion_category = Category.objects.filter(name='Engine Oils').first
+    context = {
+        'categories':categories,
+        'products':featured_products,
+        'promotion_category': promotion_category,
+
+    }
+
+    return render(request, 'home.html', context)
 
 def products(request):
     categories = Category.objects.all()
@@ -126,36 +136,56 @@ def update_cart_quantity(request, item_id):
 
     return redirect('view_cart')
 
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from .models import Order, Payment
+
 @login_required
 def checkout(request):
     cart_items = CartItem.objects.filter(user=request.user)
-    if not cart_items.exists():
-        return redirect('product')  # cart is empty
-
     total_price = sum(item.get_total_price() for item in cart_items)
 
-    # Create order
-    order = Order.objects.create(
-        user=request.user,
-        total_price=total_price
-    )
+    if request.method == 'POST':
+        order = Order.objects.create(user=request.user, total_price=total_price)
 
-    # Create order items
-    for item in cart_items:
-        OrderItem.objects.create(
+        for item in cart_items:
+            OrderItem.objects.create(
+                order=order,
+                product=item.product,
+                quantity=item.quantity,
+                price=item.product.price
+            )
+
+        cart_items.delete()
+        return redirect('payment_page', order_id=order.id)
+
+    return render(request, 'checkout.html', {'cart_items': cart_items, 'total_price': total_price})
+
+
+
+def payment_view(request, order_id):
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+
+    if request.method == 'POST':
+        method = request.POST.get('payment_method')
+    
+        payment = Payment.objects.create(
             order=order,
-            product=item.product,
-            quantity=item.quantity,
-            price=item.product.price
+            payment_method=method,
+            amount=order.total_price,
+            payment_status='Pending'
         )
+        if payment.payment_method=='COD':
+            payment.payment_status='Completed'
+            payment.save()
+            return redirect('order_success', order_id=order.id)
+    
+    return render(request, 'payment.html', {'order': order})
 
-    item.product.stock -= item.quantity
-    item.product.save()
-
-    # Clear cart
-    cart_items.delete()
-
-    return render(request, 'checkout.html', {'order': order})
+@login_required
+def order_success(request, order_id):
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    return render(request, "order_success.html", {"order": order})
 
 
 

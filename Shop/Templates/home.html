@@ -1,25 +1,70 @@
-{% extends 'base.html' %}
-{% block title %}Home | Mahar Autos{% endblock %}
-
+{% extends "base.html" %}
 {% block content %}
-<section class="home-hero">
-    <h2>Welcome to Mahar Autos</h2>
-    <p>Your one-stop solution for high-quality automotive spare parts.</p>
-    <a href="{% url 'product' %}" class="btn-primary">Explore Products</a>
+
+<div class="home-container">
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Welcome to Mahar Autos</h1>
+            <p>Your one-stop shop for quality spare parts</p>
+            <a href="{% url 'product' %}" class="hero-btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features">
+        <div class="card">
+            <h2>Fast Delivery</h2>
+            <p>Get your parts delivered in record time anywhere in Pakistan.</p>
+        </div>
+        <div class="card">
+            <h2>Quality Products</h2>
+            <p>We source only the highest quality automotive parts.</p>
+        </div>
+        <div class="card">
+            <h2>Secure Payment</h2>
+            <p>Pay with confidence using our secure payment options.</p>
+        </div>
+    </section>
+
+    <!-- Categories Cards -->
+    <section class="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-grid">
+            {% for category in categories %}
+            <a href="product/?category={{ category.id }}" class="category-card" >{{category.name}}</a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Highlighted Products -->
+    <section class="home-highlight-products">
+        <h2>Featured Products</h2>
+        <div class="home-product-grid">
+            {% for product in products %}
+            <div class="home-product-card">
+                <a href="{% url 'product_detail' product.pk %}">
+                    <div class="home-product-image">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    </div>
+                    <h3>{{ product.name }}</h3>
+                    <p>Rs {{ product.price }}</p>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+
+<section class="promotion-banner">
+    <div class="promo-content">
+        <h2>🔥 Special Offer: 10% Off All {{promotion_category.name}} This Week!</h2>
+        <p>Upgrade your vehicle with premium quality brake pads at a discounted price. Limited time only!</p>
+        <a href="{% url 'product' %}?category={{promotion_category.id}}" class="promo-btn">Shop Now</a>
+    </div>
 </section>
 
-<section class="home-highlights">
-    <div class="highlight-box">
-        <h3>🛠️ Genuine Parts</h3>
-        <p>We provide 100% original and high-performance automotive components.</p>
-    </div>
-    <div class="highlight-box">
-        <h3>🚚 Fast Delivery</h3>
-        <p>Get your parts delivered quickly and securely across Pakistan.</p>
-    </div>
-    <div class="highlight-box">
-        <h3>💬 Expert Support</h3>
-        <p>Have questions? Our team is here to guide you every step of the way.</p>
-    </div>
-</section>
+
 {% endblock %}

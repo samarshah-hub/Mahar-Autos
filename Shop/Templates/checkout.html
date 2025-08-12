@@ -1,12 +1,40 @@
-{% extends 'base.html' %}
-{% block title %}Order Placed | Mahar Autos{% endblock %}
+{% extends "base.html" %}
+{% load static %}
 
 {% block content %}
-<div class="checkout-container">
-    <h2>Thank you for your order!</h2>
-    <p>Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
-    <p>Total: <strong>Rs {{ order.total_price }}</strong></p>
+<div class="container mt-5">
+    <h2 class="mb-4">Checkout</h2>
 
-    <a href="{% url 'product' %}" class="btn">Continue Shopping</a>
+    {% if cart_items %}
+        <table class="table table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price (each)</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ item.product.price }}</td>
+                    <td>${{ item.get_total_price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4 class="mt-4">Total: ${{ total_price }}</h4>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success mt-3">Proceed to Payment</button>
+        </form>
+    {% else %}
+        <p>Your cart is empty. <a href="{% url 'product' %}">Continue shopping</a></p>
+    {% endif %}
 </div>
 {% endblock %}
