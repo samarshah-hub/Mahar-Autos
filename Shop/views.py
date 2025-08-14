@@ -156,7 +156,7 @@ def checkout(request):
                 price=item.product.price
             )
 
-        cart_items.delete()
+        
         return redirect('payment_page', order_id=order.id)
 
     return render(request, 'checkout.html', {'cart_items': cart_items, 'total_price': total_price})
@@ -177,6 +177,17 @@ def payment_view(request, order_id):
         )
         if payment.payment_method=='COD':
             payment.payment_status='Completed'
+            order_items = OrderItem.objects.filter(order=order)
+            for item in order_items:
+                    product = item.product
+                    if product.stock >= item.quantity:  # avoid negative stock
+                        product.stock -= item.quantity
+                    else:
+                        product.stock = 0
+                    product.save()
+
+            # 2️⃣ Empty the user's cart
+            CartItem.objects.filter(user=request.user).delete()
             payment.save()
             return redirect('order_success', order_id=order.id)
     

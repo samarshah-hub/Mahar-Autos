@@ -2,12 +2,12 @@
 {% load static %}
 
 {% block content %}
-<div class="container mt-5">
-    <h2 class="mb-4">Checkout</h2>
+<div class="checkout-container">
+    <h2>Checkout</h2>
 
     {% if cart_items %}
-        <table class="table table-bordered">
-            <thead class="thead-dark">
+        <table class="checkout-table">
+            <thead class="checkout-tablehead">
                 <tr>
                     <th>Product</th>
                     <th>Quantity</th>
@@ -15,7 +15,7 @@
                     <th>Total</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="checkout-tablebody">
                 {% for item in cart_items %}
                 <tr>
                     <td>{{ item.product.name }}</td>
@@ -27,14 +27,14 @@
             </tbody>
         </table>
 
-        <h4 class="mt-4">Total: ${{ total_price }}</h4>
+        <h4 class="checkout-total">Total: ${{ total_price }}</h4>
 
         <form method="POST">
             {% csrf_token %}
-            <button type="submit" class="btn btn-success mt-3">Proceed to Payment</button>
+            <button type="submit" class="checkout-payment-button">Proceed to Payment</button>
         </form>
     {% else %}
-        <p>Your cart is empty. <a href="{% url 'product' %}">Continue shopping</a></p>
+        <p class="checkout-shop-button">Your cart is empty. <a href="{% url 'product' %}">Continue shopping</a></p>
     {% endif %}
 </div>
 {% endblock %}
