@@ -1,25 +1,83 @@
-{% extends 'base.html' %}
-
-{% block title %} About Mahar Autos {% endblock %}
-
+{% extends "base.html" %}
+{% load static %}
 {% block content %}
-  <section class="about-section">
-      <h2>About Mahar Autos</h2>
-      <p>Mahar Autos has been serving customers with high-quality spare parts and reliable service for years. We believe in building trust and long-term relationships through honesty and quality.</p>
 
-      <div class="about-highlights">
-          <div class="highlight">
-              <h3>🚗 Quality Products</h3>
-              <p>We only source the most reliable and certified auto parts in the industry.</p>
+<section class="hero-section grey-hero">
+  <div class="hero-content">
+    <h1>About Us</h1>
+    <p>Building trust with quality and innovation.</p>
+    <a href="{% url 'contact' %}" class="btn-accent">Contact Us</a>
+  </div>
+</section>
+
+<!-- Founder Section -->
+<section class="founder-section container">
+  <h2 class="section-title">Our Founder</h2>
+  <div class="team-grid">
+    {% for f in founder %}
+      <div class="team-card founder-card">
+        {% if f.image %}
+          <div class="team-image">
+            <img src="{{ f.image.url }}" alt="{{ f.name }}">
           </div>
-          <div class="highlight">
-              <h3>👨‍🔧 Expert Support</h3>
-              <p>Our team understands cars inside and out and is ready to guide you.</p>
-          </div>
-          <div class="highlight">
-              <h3>📦 Fast Delivery</h3>
-              <p>We ensure your orders are packed safely and shipped quickly.</p>
-          </div>
+        {% endif %}
+        <div class="team-info">
+          <h3 class="team-name">{{ f.name }}</h3>
+          <p class="team-role">{{ f.role }}</p>
+          <p class="team-bio">{{ f.bio }}</p>
+        </div>
       </div>
-  </section>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- Team Section -->
+<section class="team-section container">
+  <h2 class="section-title">Meet Our Team</h2>
+  <div class="team-grid">
+    {% for t in team %}
+      <div class="team-card">
+        <div class="team-image">
+            {% if t.image %}
+          <img src="{{ t.image.url }}" alt="{{ t.name }}">
+        {% endif %}
+        </div>
+        <div class="team-info">
+          <h3 class="team-name">{{ t.name }}</h3>
+          <p class="team-role">{{ t.role }}</p>
+          <p class="team-bio">{{ t.bio }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Values Section -->
+<section class="values-section container">
+  <h2 class="section-title">Our Core Values</h2>
+  <div class="values-grid">
+    <div class="value-card">
+      <h3>Customer First</h3>
+      <p>We prioritize customer satisfaction by delivering reliable spare parts and excellent service every time.</p>
+    </div>
+    <div class="value-card">
+      <h3>Integrity & Trust</h3>
+      <p>We believe in transparency and honesty in every interaction with our customers and partners.</p>
+    </div>
+    <div class="value-card">
+      <h3>Innovation</h3>
+      <p>Continuously improving and adapting to bring the best automotive solutions to our customers.</p>
+    </div>
+    <div class="value-card">
+      <h3>Quality Commitment</h3>
+      <p>Providing durable and original spare parts that ensure vehicle performance and safety.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
 {% endblock %}

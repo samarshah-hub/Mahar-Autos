@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="order-status-container">
+    <h2>Your Order Status</h2>
+    
+    <div class="status-card">
+        <div class="status-header">
+            Order #{{ order.id }} • {{ order.get_status_display }}
+        </div>
+        
+        <div class="status-progress">
+            <div class="step {% if order.status != 'F' %}active{% endif %}">
+                <div class="bullet">1</div>
+                <div class="text">Order Placed</div>
+            </div>
+            <div class="step {% if order.status == 'C' %}active{% endif %}">
+                <div class="bullet">2</div>
+                <div class="text">Completed</div>
+            </div>
+            <div class="step {% if order.status == 'F' %}active{% endif %}">
+                <div class="bullet">✕</div>
+                <div class="text">Cancelled</div>
+            </div>
+        </div>
+        
+        <div class="order-details">
+            <h3>Order Details</h3>
+            <p><strong>Date:</strong> {{ order.created_at|date:"M d, Y" }}</p>
+            <p><strong>Total:</strong> ₹{{ order.total_price }}</p>
+            
+            <h3>Items</h3>
+            <ul class="items-list">
+                {% for item in order.items.all %}
+                <li>
+                    {{ item.quantity }} × {{ item.product.name }} - ₹{{ item.price }}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

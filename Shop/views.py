@@ -1,15 +1,18 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
-from .models import Category, Product, CartItem, Order, OrderItem, Payment
+from .models import Category, Product, CartItem, Order, OrderItem, Payment, TeamMember
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import logout
 from django.views.decorators.http import require_GET
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
 
 
+
 # Create your views here.
+
 def home(request):
+    is_manager = request.user.groups.filter(name='Manager').exists() if request.user.is_authenticated else False
     categories = Category.objects.all()
     featured_products = Product.objects.order_by('-id')[:3]
     promotion_category = Category.objects.filter(name='Engine Oils').first
@@ -17,6 +20,7 @@ def home(request):
         'categories':categories,
         'products':featured_products,
         'promotion_category': promotion_category,
+        'is_manager': is_manager,
 
     }
 
@@ -198,10 +202,16 @@ def order_success(request, order_id):
     order = get_object_or_404(Order, id=order_id, user=request.user)
     return render(request, "order_success.html", {"order": order})
 
-
+@login_required
+def order_status(request, order_id):
+    order = get_object_or_404(Order, id=order_id, user=request.user)
+    return render(request, 'order_status.html', {'order': order})
 
 def about(request):
-    return render(request,'about.html')
+    founder = TeamMember.objects.filter(role="Founder")
+    team = TeamMember.objects.filter(role="Team")
+    return render(request, "about.html", {"founder": founder, "team": team})
+
 
 def contact(request):
     return render(request, 'contact.html')

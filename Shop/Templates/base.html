@@ -24,6 +24,9 @@
                         <a href="{% url 'login' %}">Login</a>
                         <a href="{% url 'signup' %}">Sign Up</a>
                     {% endif %}
+                    {% if is_manager %}
+                    <li><a href="{% url 'manager_dashboard' %}">Manager Dashboard</a></li>
+                    {% endif %}
                 </nav>
             </div>
         </header>

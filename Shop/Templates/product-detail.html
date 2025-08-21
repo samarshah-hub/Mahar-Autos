@@ -23,18 +23,15 @@
                 <p class="description">No description available.</p>
             {% endif %}
             {% if product.stock %}
-                <form method="POST" action="{% url 'add_to_cart' product.id %}">
+            <form method="POST" action="{% url 'add_to_cart' product.id %}" class="product-actions">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-primary">Add to Cart</button>
-                </form>
-            {% else %}
-                <p class="out-of-stock">Out of Stock</p>
-            {% endif %} 
+                <button type="submit" class="product-add-btn">Add to Cart</button>
+            </form>
+        {% else %}
+            <p class="product-out-of-stock">Out of Stock</p>
+        {% endif %} 
 
-            <a href="{% url 'product' %}" class="back-btn">← Back to Products</a> 
-
-            
-
+        <a href="{% url 'product' %}" class="product-back-btn">← Back to Products</a>
         </div>
     </div>
 </div>

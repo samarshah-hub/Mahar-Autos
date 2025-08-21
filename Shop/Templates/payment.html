@@ -2,29 +2,31 @@
 {% load static %}
 
 {% block content %}
-<div class="container mt-5">
-    <h2>Payment for Order #{{ order.id }}</h2>
-    <p class="lead">Total Amount: <strong>${{ order.total_price }}</strong></p>
+<div class="payment-container">
+    <h2 class="payment-title">Payment for Order #{{ order.id }}</h2>
+    <p class="payment-total">Total Amount: <strong>Rs {{ order.total_price }}</strong></p>
 
-    <form method="POST" class="mt-4">
+    <form method="POST" class="payment-form">
         {% csrf_token %}
         
-        <div class="form-check mb-3">
-            <input class="form-check-input" type="radio" name="payment_method" value="COD" id="cod" checked>
-            <label class="form-check-label" for="cod">
+        <div class="payment-method">
+            <input class="payment-radio" type="radio" name="payment_method" value="COD" id="cod" checked>
+            <label class="payment-label" for="cod">
                 Cash on Delivery
             </label>
         </div>
 
-        <div class="form-check mb-4">
-            <input class="form-check-input" type="radio" name="payment_method" value="CARD" id="card">
-            <label class="form-check-label" for="card">
-                Credit/Debit Card <small class="text-muted">(Coming Soon)</small>
+        <div class="payment-method">
+            <input class="payment-radio" type="radio" name="payment_method" value="CARD" id="card">
+            <label class="payment-label" for="card">
+                Credit/Debit Card <small class="payment-note">(Coming Soon)</small>
             </label>
         </div>
 
-        <button type="submit" class="btn btn-primary">Confirm Payment</button>
-        <a href="{% url 'view_cart' %}" class="btn btn-secondary">Back to Cart</a>
+        <div class="payment-actions">
+            <button type="submit" class="payment-btn payment-btn-primary">Confirm Payment</button>
+            <a href="{% url 'view_cart' %}" class="payment-btn payment-btn-secondary">Back to Cart</a>
+        </div>
     </form>
 </div>
 {% endblock %}

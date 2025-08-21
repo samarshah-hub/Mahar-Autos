@@ -2,14 +2,22 @@
 {% load static %}
 
 {% block content %}
-<div class="container mt-5 text-center">
-    <h2 class="text-success">✅ Order Placed Successfully!</h2>
-    <p class="lead">Thank you for shopping with us, {{ user.username }}.</p>
-    <p>Your order ID is <strong>#{{ order.id }}</strong></p>
+<div class="order-success-container">
+    <h2 class="order-success-title">Order Placed Successfully!</h2>
+    <p class="order-success-message">Thank you for shopping with us, {{ user.username }}.</p>
+    <p class="order-success-id">Your order ID is <strong>#{{ order.id }}</strong></p>
 
-    <div class="mt-4">
-        <a href="{% url 'product' %}" class="btn btn-primary">Continue Shopping</a>
-        
+    <div class="order-success-actions">
+        <a href="{% url 'product' %}" class="order-success-btn order-success-btn-primary">Continue Shopping</a>
     </div>
+</div>
+
+<div class="order-tracking-alert">
+    <h4 class="tracking-header">Track Your Order</h4>
+    <p class="tracking-text">You can check your order status anytime at:</p>
+    <a href="{% url 'order_status' order.id %}" class="tracking-button">
+        View Order Status
+    </a>
+    <small class="tracking-id">Order ID: {{ order.id }}</small>
 </div>
 {% endblock %}
