@@ -1,0 +1,149 @@
+/* Checkout Page */
+.checkout-container {
+    background: #ffffff;
+    padding: 30px;
+    margin-top: 40px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* === Title === */
+.checkout-container h2 {
+    font-weight: 700;
+    color: #333;
+    border-bottom: 2px solid #28a745;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* === Table === */
+.checkout-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.checkout-tablehead {
+    background-color: #28a745;
+    color: #fff;
+    font-size: 16px;
+}
+
+.checkout-table th,
+.checkout-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.checkout-tablebody tr {
+    transition: background 0.3s ease;
+}
+
+.checkout-tablebody tr:hover {
+    background-color: rgba(40, 167, 69, 0.08);
+}
+
+/* Price & Total columns */
+.checkout-table td:nth-child(3),
+.checkout-table td:nth-child(4) {
+    font-weight: 600;
+    color: #28a745;
+}
+
+/* === Total Amount === */
+.checkout-total {
+    font-size: 20px;
+    font-weight: 700;
+    color: #222;
+    background: #e9f7ef;
+    padding: 10px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* === Payment Button === */
+.checkout-payment-button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.checkout-payment-button:hover {
+    background-color: #218838;
+    transform: scale(1.03);
+}
+
+/* === Empty Cart Message === */
+.checkout-shop-button {
+    font-size: 16px;
+    color: #555;
+}
+
+.checkout-shop-button a {
+    color: #28a745;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.checkout-shop-button a:hover {
+    text-decoration: underline;
+}
+
+/* === Responsive Table === */
+@media (max-width: 768px) {
+    .checkout-table,
+    .checkout-table thead,
+    .checkout-table tbody,
+    .checkout-table th,
+    .checkout-table td,
+    .checkout-table tr {
+        display: block;
+        width: 100%;
+    }
+
+    .checkout-table thead tr {
+        display: none;
+    }
+
+    .checkout-table tr {
+        margin-bottom: 15px;
+        background: #f9f9f9;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .checkout-table td {
+        border: none;
+        text-align: left;
+        position: relative;
+        padding-left: 50%;
+    }
+
+    .checkout-table td::before {
+        position: absolute;
+        left: 15px;
+        top: 12px;
+        font-weight: bold;
+        white-space: nowrap;
+        color: #333;
+    }
+
+    .checkout-table td:nth-child(1)::before { content: "Product"; }
+    .checkout-table td:nth-child(2)::before { content: "Quantity"; }
+    .checkout-table td:nth-child(3)::before { content: "Price (each)"; }
+    .checkout-table td:nth-child(4)::before { content: "Total"; }
+}

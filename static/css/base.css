@@ -1,0 +1,184 @@
+/* Reset some default spacing */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f5f5f5;
+}
+
+/* Container wrapper */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+/* ================================
+   Dark Header Base
+================================= */
+.site-header {
+  background: #111; /* dark background */
+  padding: 15px 0;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  
+  top: 0;
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+.site-header .container {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ================================
+   Logo
+================================= */
+.logo a {
+  text-decoration: none;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.logo span {
+  color:chocolate; /* accent color */
+}
+
+/* ================================
+   Navbar Links
+================================= */
+.navbar {
+  display: flex;
+  gap: 22px;
+}
+
+.navbar a {
+  color: #ddd;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 6px 0;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #0d6efd;
+  border-bottom: 2px solid #0d6efd;
+}
+
+/* ================================
+   Special Buttons
+================================= */
+.navbar .btn-login,
+.navbar .btn-logout {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid #0d6efd;
+  border-radius: 6px;
+  color: #0d6efd;
+  font-weight: 600;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.navbar .btn-login:hover,
+.navbar .btn-logout:hover {
+  background: #0d6efd;
+  color: #fff;
+}
+
+.navbar .btn-signup {
+  padding: 6px 14px;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.navbar .btn-signup:hover {
+  background: #084298;
+}
+
+/* ================================
+   Responsive (Mobile)
+================================= */
+@media (max-width: 768px) {
+  .site-header .container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+  }
+}
+
+
+/* Flash messages */
+.messages {
+    list-style: none;
+    padding: 10px;
+    margin: 20px;
+    border-radius: 4px;
+}
+
+.messages .success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.messages .error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert {
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.alert-info {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+
+/* Main content area */
+main {
+    padding: 20px;
+    background: white;
+    min-height: 80vh;
+}
+
+/* Footer */
+footer {
+    background-color: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+}
+

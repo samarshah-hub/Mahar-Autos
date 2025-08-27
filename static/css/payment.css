@@ -1,0 +1,112 @@
+/* Payment Page Specific Styles */
+.payment-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.payment-title {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+}
+
+.payment-total {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #495057;
+}
+
+.payment-total strong {
+    color: #e74c3c;
+}
+
+.payment-form {
+    margin-top: 2rem;
+}
+
+.payment-method {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.payment-method:hover {
+    background: #f8f9fa;
+}
+
+.payment-radio {
+    margin-right: 0.5rem;
+}
+
+.payment-label {
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.payment-note {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.payment-actions {
+    margin-top: 2rem;
+}
+
+.payment-btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 1rem;
+}
+
+.payment-btn-primary {
+    background: #3498db;
+    color: white;
+    border: none;
+}
+
+.payment-btn-primary:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+}
+
+.payment-btn-secondary {
+    background: #95a5a6;
+    color: white;
+    border: none;
+}
+
+.payment-btn-secondary:hover {
+    background: #7f8c8d;
+    transform: translateY(-1px);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .payment-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+    
+    .payment-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .payment-btn {
+        margin-right: 0;
+        width: 100%;
+        text-align: center;
+    }
+}

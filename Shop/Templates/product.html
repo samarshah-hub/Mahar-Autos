@@ -1,5 +1,10 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Products | Mahar Autos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product-page.css' %}">
+{% endblock %}
 
 {% block content %}
 

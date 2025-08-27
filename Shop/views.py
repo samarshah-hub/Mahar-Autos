@@ -6,6 +6,7 @@ from django.contrib.auth import logout
 from django.views.decorators.http import require_GET
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
+from .forms import ContactForm
 
 
 
@@ -214,7 +215,20 @@ def about(request):
 
 
 def contact(request):
-    return render(request, 'contact.html')
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            # You can save it to DB or send email
+            name = form.cleaned_data['name']
+            email = form.cleaned_data['email']
+            message = form.cleaned_data['message']
 
+            # Just showing success for now
+            messages.success(request, f"Thanks {name}, we received your message!")
+            return redirect('contact')
+    else:
+        form = ContactForm()
+
+    return render(request, "contact.html", {"form": form})
 
 

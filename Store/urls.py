@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
-from Shop import views, manager_views
+from Shop import views
 
 
 urlpatterns = [
@@ -10,7 +10,6 @@ urlpatterns = [
     path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
     path('logout/', views.custom_logout, name='logout'),
     path('', include('Shop.urls')),
-    path('', include('Shop.manager_urls')),
 ]
 
 from django.conf import settings

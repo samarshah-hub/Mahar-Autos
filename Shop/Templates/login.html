@@ -1,7 +1,12 @@
 {% extends 'base.html' %}
 
+{% load static %}
 
 {% block title %}Login | Mahar Autos{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
 
 {% block content %}
 <div class="auth-container">
