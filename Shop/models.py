@@ -79,7 +79,6 @@ class Payment(models.Model):
         return f"Payment for Order #{self.order.id}"
 
 
-from django.db import models
 
 class TeamMember(models.Model):
     ROLE_CHOICES = [

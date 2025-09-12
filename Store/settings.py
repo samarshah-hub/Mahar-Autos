@@ -128,3 +128,7 @@ LOGIN_REDIRECT_URL = '/product/'   # Or '/' or any page you want after login
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+STRIPE_SECRET_KEY = "sk_test_51S2ooH2flc796EFKcym1aCjwukE40Jax2JM0f6JoCm9QsM3XZEKRLd0jFpvMG3a9WT3sdxIcOO1hDyEFIAn0IXBp00o0g9IuYB"
+STRIPE_PUBLISHABLE_KEY = "pk_test_51S2ooH2flc796EFKHyLfDDIorO8HMvuchbm3kCwqXBXOZfQ1jH1gt01BUDvQszVpiDN3YRCLDa12w7QJ30KTRwb100WlTDelHM"

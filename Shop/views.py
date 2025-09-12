@@ -6,7 +6,15 @@ from django.contrib.auth import logout
 from django.views.decorators.http import require_GET
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
+from django.views.decorators.csrf import csrf_exempt
 from .forms import ContactForm
+import stripe
+from django.conf import settings
+import logging
+
+logger = logging.getLogger(__name__)
+
+stripe.api_key = settings.STRIPE_SECRET_KEY
 
 
 
@@ -182,6 +190,8 @@ def payment_view(request, order_id):
         )
         if payment.payment_method=='COD':
             payment.payment_status='Completed'
+            payment.save()
+
             order_items = OrderItem.objects.filter(order=order)
             for item in order_items:
                     product = item.product
@@ -190,18 +200,138 @@ def payment_view(request, order_id):
                     else:
                         product.stock = 0
                     product.save()
-
-            # 2️⃣ Empty the user's cart
             CartItem.objects.filter(user=request.user).delete()
-            payment.save()
             return redirect('order_success', order_id=order.id)
-    
+
+        elif payment.payment_method == 'CARD':
+            try:
+                checkout_session = stripe.checkout.Session.create(
+                    payment_method_types=['card'],
+                    line_items=[
+                        {
+                            'price_data': {
+                                'currency': 'usd',
+                                'product_data': {
+                                    'name': f'Order #{order.id}',
+                                },
+                                'unit_amount': int(order.total_price * 100),
+                            },
+                            'quantity': 1,
+                        },
+                    ],
+                    mode='payment',
+                    client_reference_id=order.id,
+                    success_url=request.build_absolute_uri(
+                        f'/order-success/{order.id}/'
+                    ) + '?session_id={CHECKOUT_SESSION_ID}',
+                    cancel_url=request.build_absolute_uri(
+                        f'/cancel/{order.id}/'
+                    ),
+                    metadata={
+                        'order_id': order.id,      # Our order ID
+                        'payment_id': payment.id   # Our payment ID
+                    }
+                )
+                payment.stripe_session_id = checkout_session.id
+                payment.save()
+
+                return redirect(checkout_session.url, code=303)
+            except Exception as e:
+                payment.payment_status = 'Failed'
+                payment.save()
+
+                return render(request, 'payment.html', {
+                    'order': order, 
+                    'error': 'There was an error processing your payment. Please try again.'
+                })
+
     return render(request, 'payment.html', {'order': order})
+
 
 @login_required
 def order_success(request, order_id):
     order = get_object_or_404(Order, id=order_id, user=request.user)
+    
+    session_id = request.GET.get('session_id')
+    if not session_id:
+        # If no session_id, just show the order page without updating anything
+        return render(request, "order_success.html", {"order": order})
+    
+    try:
+        # Retrieve the Stripe session
+        session = stripe.checkout.Session.retrieve(session_id)
+        
+        # Verify this session belongs to the current user's order
+        # (Add this check for security)
+        if str(order.id) != session.metadata.get('order_id', ''):
+            messages.error(request, "Invalid session for this order.")
+            return render(request, "order_success.html", {"order": order})
+        
+        # Check if payment was successful
+        if session.payment_status == 'paid':
+            # Use get_or_create to handle cases where payment doesn't exist yet
+            payment, created = Payment.objects.get_or_create(
+                order=order,
+                defaults={
+                    'session_id': session_id,
+                    'amount': order.total_price,
+                    'payment_status': 'Completed'
+                }
+            )
+            
+            # If payment already existed, update its status
+            if not created:
+                payment.payment_status = 'Completed'
+                payment.session_id = session_id
+                payment.save()
+            
+            # Update product stock levels
+            order_items = OrderItem.objects.filter(order=order)
+            for item in order_items:
+                product = item.product
+                if product.stock >= item.quantity:
+                    product.stock -= item.quantity
+                else:
+                    # Handle insufficient stock (set to 0 and log the issue)
+                    product.stock = 0
+                    logger.warning(f"Insufficient stock for product {product.id}")
+                product.save()
+            
+            # Empty the user's cart
+            CartItem.objects.filter(user=request.user).delete()
+            
+            # Update order status if needed
+            if order.status != 'Completed':
+                order.status = 'Completed'
+                order.save()
+            
+            messages.success(request, "Payment completed successfully!")
+            return render(request, "order_success.html", {"order": order})
+        else:
+            # Payment not completed yet
+            messages.info(request, "Your payment is still processing. We'll update you when it's complete.")
+            return render(request, "order_success.html", {"order": order})
+            
+    except Payment.DoesNotExist:
+        # This happens if Payment.objects.get() fails
+        messages.error(request, "Payment record not found. Please contact support.")
+        logger.error(f"Payment not found for session {session_id} and order {order_id}")
+    except stripe.error.StripeError as e:
+        # Handle Stripe API errors
+        messages.error(request, "Error verifying payment with Stripe. Please contact support if this persists.")
+        logger.error(f"Stripe error in order_success: {str(e)}")
+    except Exception as e:
+        # Handle any other unexpected errors
+        messages.error(request, "An unexpected error occurred. Our team has been notified.")
+        logger.error(f"Unexpected error in order_success: {str(e)}")
+    
     return render(request, "order_success.html", {"order": order})
+
+
+    
+
+
+
 
 @login_required
 def order_status(request, order_id):
